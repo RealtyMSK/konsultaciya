@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Консультация Простор</title>
+<meta name="description" content="Бесплатная онлайн-консультация АН «Простор»: за 60 минут разберём ваш запрос и дадим готовое решение — подборку ЖК или районов, условия покупки, расчёт ипотеки или рассрочки.">
+<meta property="og:title" content="Готовое решение вашего квартирного вопроса за 60 минут — АН «Простор»">
+<meta property="og:description" content="Бесплатная онлайн-консультация: 26 лет на рынке, все застройщики Москвы и Подмосковья, ипотека, рассрочка, трейд-ин.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.naprostore.ru/konsult/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<style>html,body{margin:0;background:#fff}</style>
+<!--
+  ЗАГРУЗЧИК СТРАНИЦЫ www.naprostore.ru/konsult/ — загружается на сайт один раз.
+
+  Что делает: при каждом открытии берёт актуальную версию страницы из GitHub
+  (RealtyMSK/konsultaciya, файл site/index.html) и показывает её по этому же адресу.
+  Поэтому правки, согласованные Александриной, появляются на сайте сами,
+  примерно через 5 минут, без загрузки файлов и архивов.
+
+  Если GitHub недоступен или не ответил за 4 секунды, открывается запасная копия
+  page.html из этой же папки, так что страница работает всегда.
+
+  Рядом с этим файлом должны лежать: page.html, avatar.jpg, expert.jpg,
+  favicon.png, logo.png, og.jpg (и обработчик заявок, когда его подключите).
+-->
+<script>
+(function(){
+  var SRC = 'https://raw.githubusercontent.com/RealtyMSK/konsultaciya/main/site/index.html';
+  var FALLBACK = 'page.html';
+  var WAIT_MS = 4000;
+  var done = false;
+  function fallback(){
+    if (done) return; done = true;
+    location.replace(FALLBACK + location.search + location.hash);
+  }
+  if (!window.fetch) { fallback(); return; }
+  var timer = setTimeout(fallback, WAIT_MS);
+  fetch(SRC, {cache: 'no-cache'})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(html){
+      if (done) return;
+      if (html.indexOf('name="konsult-page"') < 0) throw new Error('bad page');
+      done = true; clearTimeout(timer);
+      document.open(); document.write(html); document.close();
+    })
+    .catch(fallback);
+})();
+</script>
+</head>
+<body>
+<noscript><p style="font:16px sans-serif;padding:24px">Откройте <a href="page.html">страницу записи на консультацию</a>.</p></noscript>
+</body>
+</html>
