@@ -622,8 +622,8 @@ footer a{color:var(--blue)}
    НАСТРОЙКИ — меняйте только этот блок
    ============================================================ */
 const CONFIG = {
-  // Куда отправлять заявки: адрес обработчика (см. server/README.md).
-  // Пока пусто — страница работает в демо-режиме и заявки никуда не уходят.
+  // Куда отправлять заявки: адрес обработчика (см. ИНСТРУКЦИЯ-ДЛЯ-IT.md), например '/konsultaciya-api/lead.php'.
+  // Пока пусто — клиент сам отправляет заявку в Telegram или WhatsApp (кнопки на последнем шаге).
   endpoint: '',
   // Занятые слоты (где уже 5 записей) отдаёт тот же обработчик: оставьте true
   busyFromEndpoint: true,
@@ -861,10 +861,10 @@ function leadText(l){
   ];
   return rows.filter(x=>x!==false&&x!==undefined&&x!==null&&x!==0&&!(x===''&&false)).filter((x,i,a)=>x!==''||i===2).join('\n');
 }
-function showSend(lead){
+function showSend(lead,fallback){
   const t=leadText(lead);
   f.hidden=true;$('prog').hidden=true;$('sendBox').hidden=false;
-  $('sendTitle').textContent=lead.name?`${lead.name}, отправьте заявку эксперту`:'Отправьте заявку эксперту';
+  $('sendTitle').textContent=fallback?'Связь со стороны сайта прервалась — отправьте заявку в мессенджер':lead.name?`${lead.name}, отправьте заявку эксперту`:'Отправьте заявку эксперту';
   $('sendWhen').textContent=lead.slotText||'';
   $('sendTg').href=`https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(t)}`;
   $('sendWa').href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
@@ -904,12 +904,7 @@ f.addEventListener('submit',async e=>{
     go(3);drawDays();
     const box=f.querySelector('[data-req="slot"]');box.classList.add('bad');box.querySelector('.err').textContent='Это время только что заняли — выберите, пожалуйста, другое';
   }
-  else{
-    const txt=`Здравствуйте! Хочу записаться на консультацию: ${lead.slotText}. ${lead.goal}, ${lead.budget}. ${lead.name}, ${lead.phone}`;
-    const alt=[];if(CONFIG.whatsapp)alt.push(`<a href="${esc(waLink(txt))}" target="_blank" rel="noopener">WhatsApp</a>`);if(CONFIG.telegram)alt.push(`<a href="${esc(tgLink())}" target="_blank" rel="noopener">Telegram</a>`);if(CONFIG.phone)alt.push(`по телефону ${esc(CONFIG.phone)}`);
-    $('alert').innerHTML='Не получилось отправить заявку — проверьте интернет и нажмите ещё раз.'+(alt.length?' Или напишите нам: '+alt.join(', ')+'.':'');
-    $('alert').classList.add('on');$('alert').scrollIntoView({block:'center',behavior:'smooth'});
-  }
+  else{goal('send_fallback');showSend(lead,true)}
 });
 
 function showDone(demo,lead){
