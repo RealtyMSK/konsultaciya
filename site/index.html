@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Консультация Простор</title>
+<meta name="claude:search" content="Страница записи на бесплатную онлайн-консультацию агентства недвижимости: короткий опрос из четырёх шагов о покупке или продаже квартиры, выбор даты и времени, контакты. Белый корпоративный лендинг с синими и оранжевыми кнопками-пилюлями, светло-серыми скруглёнными блоками, фотографией эксперта, отзывами и наградами компании. Похоже на квиз-лендинг или форму онлайн-бронирования.">
+<meta name="description" content="Бесплатная онлайн-консультация АН «Простор»: за 60 минут разберём ваш запрос и дадим готовое решение — подборку ЖК или районов, условия покупки, расчёт ипотеки или рассрочки.">
+<meta property="og:title" content="Готовое решение вашего квартирного вопроса за 60 минут — АН «Простор»">
+<meta property="og:description" content="Бесплатная онлайн-консультация: 26 лет на рынке, все застройщики Москвы и Подмосковья, ипотека, рассрочка, трейд-ин.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.naprostore.ru/konsult/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap">
+<style>
+/* Корпоративный стиль naprostore.ru: белый фон, светло-серые скруглённые блоки, синие и оранжевые кнопки-пилюли, персиковые плашки, шрифт Trebuchet */
+:root{color-scheme:light;
+  --ink:#012E45;--grey:#6B7379;--blue:#1879D4;--blue-h:#0A69CA;--blue-soft:#DDEBF8;
+  --orange:#FA7C03;--btn-orange:#F89332;--btn-orange-h:#F07F14;--peach:#FEE9D6;
+  --panel:#F8F9FC;--line:#E3E8EF;--white:#fff;--ok:#2E9E5B;--err:#D93025;
+  --f:"Trebuchet MS",Trebuchetms,"PT Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-weight:400;line-height:1.12;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(30px,3.6vw,46px)}
+h2{font-size:clamp(28px,3.4vw,44px)}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #9CC7F0;outline-offset:2px}
+.wrap{max-width:1300px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+section{margin-top:clamp(48px,6vw,96px)}
+.panel{background:var(--panel);border-radius:32px}
+
+/* шапка как на сайте */
+.head{padding-top:max(16px,env(safe-area-inset-top,0px))}
+.bar{display:flex;align-items:center;gap:clamp(12px,2vw,28px);padding:14px 18px 14px 22px;background:var(--panel);border-radius:999px}
+.bar img{width:clamp(150px,16vw,205px);height:auto;display:block}
+.bar .city{font-size:14px;line-height:1.3;color:var(--ink);padding-left:16px;border-left:2px solid var(--orange)}
+.bar .sp{flex:1}
+.ph{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:19px;white-space:nowrap}
+.ph i{width:34px;height:34px;border-radius:50%;border:2px solid var(--orange);display:grid;place-items:center;flex:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;border:0;font-size:18px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,transform .1s}
+.pill:active{transform:scale(.98)}
+.pill.or{background:var(--btn-orange);color:#fff}.pill.or:hover{background:var(--btn-orange-h)}
+.pill.bl{background:var(--blue);color:#fff}.pill.bl:hover{background:var(--blue-h)}
+.pill.lt{background:var(--blue-soft);color:var(--ink)}
+.pill.pe{background:var(--peach);color:var(--orange)}
+.pill[disabled]{opacity:.6;cursor:progress}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:clamp(24px,3.5vw,56px);align-items:start;margin-top:clamp(28px,4vw,52px)}
+.lead .badge{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--peach);color:var(--orange);font-size:15px;font-weight:700;margin-bottom:18px}
+.lead h1{margin-bottom:14px}
+.lead .subh{font-size:clamp(19px,1.7vw,23px);color:var(--blue);margin-bottom:12px;max-width:26em;line-height:1.3}
+.lead>p{font-size:16px;max-width:34em;color:var(--grey)}
+.book-h{display:flex;align-items:center;gap:14px;margin:-6px 0 18px}
+.book-h svg{flex:none;width:48px;height:48px;padding:12px;border-radius:50%;background:var(--btn-orange);color:#fff}
+.book-h b{display:block;font-size:22px;line-height:1.2}
+.book-h span{display:block;font-size:14px;color:var(--grey)}
+.book-h span b{display:inline;font-size:inherit;color:var(--ink)}
+#book{box-shadow:0 0 0 2px var(--btn-orange),0 18px 44px rgba(1,46,69,.10)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.tabs span{padding:11px 20px;border-radius:999px;background:var(--peach);color:var(--orange);font-size:16px}
+ .host{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.host img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.host b{display:block;font-size:15px;line-height:1.25}
+.host span{font-size:13px;color:var(--grey);line-height:1.3;display:block}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:22px;max-width:620px}
+.prof .ava{width:132px;height:132px;border-radius:50%;object-fit:cover;background:#F2F2F2;border:3px solid #fff}
+.prof b{display:block;font-size:20px;line-height:1.25}
+.prof .role{color:var(--grey);font-size:15px;margin:4px 0 12px}
+.ic{display:flex;gap:10px;flex-wrap:wrap}
+.ic a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;text-decoration:none}
+.ic .tg{background:#2AABEE}.ic .cl{background:var(--blue)}.ic .wa{background:#25D366}
+.ic svg{width:22px;height:22px}
+.next{margin-top:18px;font-size:15px;color:var(--grey)}
+.next b{color:var(--ink)}
+
+/* карточка записи */
+.card{padding:26px 28px 28px}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:22px;list-style:none;padding:0}
+.prog li{text-align:center;padding:9px 4px;border-radius:999px;background:#fff;color:var(--grey);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog li.on{background:var(--peach);color:var(--orange)}
+.prog li.done{background:var(--blue-soft);color:var(--blue)}
+form{margin:0}
+.step{display:none}
+.step.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step>h3{font-size:26px;font-weight:400;margin-bottom:6px}
+.step>h3+fieldset{margin-top:16px}
+.step>.sub{color:var(--grey);font-size:15px;margin-bottom:18px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;font-size:16px;margin-bottom:10px;padding:0}
+legend small{font-weight:400;color:var(--grey)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:46px;padding:9px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:16px;cursor:pointer;transition:border-color .15s,background .15s;user-select:none}
+.opts.big .opt span{flex-direction:column;align-items:flex-start;justify-content:center;min-height:78px;padding:12px 18px;border-radius:22px;font-weight:700}
+.opts.big .opt small{display:block;font-weight:400;color:var(--grey);font-size:14px;margin-top:2px}
+.opt input:checked+span{background:var(--blue-soft);border-color:var(--blue);color:var(--ink)}
+.opt input:focus-visible+span{outline:3px solid #9CC7F0;outline-offset:2px}
+.opt span:hover{border-color:var(--blue)}
+.opt input:disabled+span{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.err{display:none;color:var(--err);font-size:14px;margin-top:8px}
+.bad .err{display:block}
+.bad .opt span,.bad input.txt{border-color:var(--err)}
+.nav{display:flex;gap:10px;align-items:center;margin-top:6px}
+.nav .pill{flex:1}
+.back{min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.back:hover{border-color:var(--blue)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.days .opt{flex:none;scroll-snap-align:start}
+.days .opt span{flex-direction:column;min-width:70px;min-height:70px;justify-content:center;padding:8px 10px;line-height:1.2;border-radius:22px}
+.days b{font-size:22px}
+.days i{font-style:normal;font-size:13px;color:var(--grey)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.times .opt span{justify-content:center;font-variant-numeric:tabular-nums;padding:9px 8px}
+label.f{display:block;font-weight:700;font-size:16px;margin-bottom:14px}
+label.f small{font-weight:400;color:var(--grey)}
+input.txt,textarea{display:block;width:100%;margin-top:6px;min-height:52px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:17px;font-weight:400}
+textarea{min-height:90px;border-radius:24px;resize:vertical}
+input.txt:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(24,121,212,.18)}
+.check{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:14px;color:var(--grey);margin:6px 0 16px;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.check a{color:var(--blue)}
+.now{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:14px 18px;border-radius:22px;background:var(--peach);margin:0 0 18px;cursor:pointer;font-size:16px}
+.now input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange)}
+.now small{display:block;color:var(--grey);font-size:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.recap{background:#fff;border-radius:22px;padding:14px 18px;font-size:15px;margin-bottom:16px;color:var(--grey)}
+.recap b{color:var(--ink)}
+.alert{display:none;border-radius:22px;padding:14px 18px;background:var(--peach);font-size:15px;margin-bottom:14px}
+.alert.on{display:block}
+.alert a{color:var(--blue)}
+.done-box .ok{width:60px;height:60px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:16px}
+.done-box h3{font-size:28px;font-weight:400;margin-bottom:8px}
+.when{margin:16px 0;padding:16px 20px;border-radius:22px;background:#fff}
+.when span{font-size:14px;color:var(--grey)}
+.when b{display:block;font-size:22px;font-weight:400}
+.done-box ul{margin:8px 0 18px;padding-left:20px}
+.done-box li{margin-bottom:4px}
+.send-box .step-n{color:var(--orange);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.send-btns{display:grid;gap:10px;margin:18px 0 14px}
+.send-btns .pill{width:100%;color:#fff;font-size:18px}
+.pill.tgb{background:#2AABEE}.pill.tgb:hover{background:#1E96D4}
+.pill.wab{background:#25D366}.pill.wab:hover{background:#1EBE5A}
+.send-alt{font-size:14px;color:var(--grey)}.send-alt a{color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.demo{font-size:13px;color:var(--grey);margin-top:14px}
+
+/* разделы ниже */
+.intro{color:var(--grey);font-size:19px;max-width:40em;margin-top:14px}
+.deliver{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
+.deliver article{padding:28px 26px;border-radius:32px;background:var(--panel)}
+.deliver .n{width:52px;height:52px;border-radius:50%;background:var(--blue-soft);display:grid;place-items:center;margin-bottom:18px}
+.deliver .n svg{width:26px;height:26px}
+.deliver h3{margin-bottom:8px}
+.deliver p{color:var(--grey);font-size:16px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
+.stats div{padding:28px 26px;border-radius:32px;background:var(--panel);text-align:center}
+.stats b{display:block;font-size:clamp(38px,4vw,54px);font-weight:400;color:var(--blue);line-height:1.05;margin-bottom:10px}
+.stats span{font-size:16px;color:var(--ink)}
+.awards{margin-top:20px;padding:20px 26px;border-radius:999px;background:var(--peach);color:var(--ink);font-size:16px;text-align:center}
+.awards a{color:var(--orange)}
+
+.expert{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.expert figure{margin:0;border-radius:32px;overflow:hidden;background:#F2F2F2;aspect-ratio:4/5}
+.expert figure img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.expert .role{color:var(--blue);font-size:18px;margin:12px 0 18px}
+.expert .bio{font-size:18px;max-width:38em}
+.expert .bio+.bio{margin-top:12px}
+.expert .tabs{margin:22px 0 0}
+.revs{display:grid;gap:14px}
+.revs blockquote{margin:0;padding:22px 26px;border-radius:32px;background:var(--panel);font-size:16px}
+.revs blockquote p{margin-bottom:10px}
+.revs cite{font-style:normal;font-size:14px;color:var(--grey)}
+.revs cite b{color:var(--ink)}
+.revs cite a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.revs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.revs.two{grid-template-columns:1fr}}
+.reviews .intro{margin-bottom:24px}
+.revs.three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.more-revs{margin-top:18px}
+.sec-cta.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.lnk{color:var(--blue);font-size:16px;text-decoration:none}.lnk:hover{text-decoration:underline}
+@media(max-width:980px){.revs.three{grid-template-columns:1fr}}
+.revs blockquote p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.revs blockquote.open p{display:block;-webkit-line-clamp:unset}
+.rev-more{display:block;background:none;border:0;padding:0;margin:-4px 0 10px;color:var(--blue);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.more-revs>summary{list-style:none;cursor:pointer;display:inline-block}
+.more-revs>summary::-webkit-details-marker{display:none}
+.more-revs[open]>summary{margin-bottom:18px}
+.more-revs[open]>summary .pill::after{content:" ▲"}.more-revs:not([open])>summary .pill::after{content:" ▼"}
+.sec-cta{margin-top:28px}
+.expert .pill{margin-top:18px}
+
+.flow{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.flow li{padding:26px;border-radius:32px;background:var(--panel)}
+.flow .t{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:14px;margin-bottom:14px}
+.flow li:last-child .t{background:var(--peach);color:var(--orange)}
+.flow h3{margin-bottom:6px}
+.flow p{color:var(--grey);font-size:16px}
+
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.vs>div{padding:30px;border-radius:32px;background:var(--panel)}
+.vs>div.us{background:var(--blue-soft)}
+.vs h3{margin-bottom:14px;font-size:22px;font-weight:400}
+.vs ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.vs li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:16px}
+.vs li svg{width:24px;height:24px}
+.bar-l{font-size:15px;color:var(--grey)}
+.bar-l b{color:var(--ink);font-size:19px;font-weight:700}
+.meter{height:12px;border-radius:6px;background:#fff;margin:6px 0 20px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px}
+
+.faq{margin-top:30px;display:grid;gap:12px}
+.faq details{border-radius:32px;background:var(--panel);padding:0 28px}
+.faq summary{list-style:none;cursor:pointer;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--peach) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FA7C03' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--grey);max-width:62em;font-size:16px}
+
+.cta{background:var(--blue);color:#fff;border-radius:32px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.cta p{color:rgba(255,255,255,.88);margin-top:10px;font-size:18px}
+footer.wrap{margin-top:clamp(48px,6vw,96px);padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+footer .panel{padding:22px 28px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:14px;color:var(--grey)}
+footer img{width:150px;height:auto;display:block}
+footer a{color:var(--blue)}
+.fab{position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:5;display:none;box-shadow:0 10px 30px rgba(1,46,69,.25)}
+.fab.on{display:flex}
+
+@media (max-width:1100px){
+  .deliver,.stats,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .lead .tabs,.lead .prof,.lead .next{display:none}
+  .lead h1{margin-bottom:12px}
+  .lead>p:not(.badge):not(.subh){display:none}
+  .expert{grid-template-columns:minmax(0,1fr)}
+  .expert figure{max-width:440px;aspect-ratio:4/5}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .bar .city{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .bar{padding:10px 10px 10px 16px}
+  .ph span,.bar .pill{display:none}
+  .ph i{width:44px;height:44px}
+  .card{padding:20px 16px 22px;border-radius:28px;margin-inline:-6px}
+  .prog li{font-size:13px}
+  .deliver,.stats,.flow,.vs{grid-template-columns:minmax(0,1fr)}
+  .awards{border-radius:28px}
+  .faq details{padding:0 20px}
+  .faq summary{font-size:17px}
+}
+@media (min-width:981px){.mob-only{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="head wrap">
+  <div class="bar">
+    <img src="logo.png" alt="Простор Недвижимость" width="420" height="110">
+    <div class="city">Москва<br>Простор-недвижимость</div>
+    <div class="sp"></div>
+    <a class="ph" id="topContact" href="#" hidden><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FA7C03" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><span id="topContactText"></span></a>
+    <a class="pill or" href="#book" data-go>Записаться</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="lead">
+      <p class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Бесплатно · онлайн · 60 минут</p>
+      <h1>Запишитесь на консультацию с экспертом «Простора»</h1>
+      <p class="subh">Готовое решение вашего квартирного вопроса за&nbsp;60&nbsp;минут</p>
+      <p>Вместо месяцев поиска — одна онлайн-встреча с экспертом. Заранее изучим ваш запрос, а на консультации покажем, что вы можете купить, на каких условиях и с каким платежом.</p>
+      <div class="tabs"><span>26 лет на рынке</span><span>Все застройщики Москвы и МО</span><span>Трейд-ин</span></div>
+      <div class="prof panel">
+        <img class="ava" src="avatar.jpg" alt="Александрина Саяпина" width="240" height="240">
+        <div>
+          <b>Александрина Саяпина</b>
+          <p class="role">Директор департамента брокериджа ГК «Простор-недвижимость». Лучший ипотечный брокер России</p>
+          <div class="ic" id="icons"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="card panel" id="book" aria-label="Запись на консультацию" style="margin-top:0">
+      <div class="book-h"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><div><b>Запись на консультацию</b><span id="nextSlot">Бесплатно, онлайн, 60 минут</span></div></div>
+      <div class="host mob-only"><img src="avatar.jpg" alt="" width="120" height="120"><div><b>Команда Александрины Саяпиной</b><span>лучшие эксперты департамента брокериджа</span></div></div>
+      <ol class="prog" id="prog">
+        <li data-s="1">Задача</li><li data-s="2">Параметры</li><li data-s="3">Время</li><li data-s="4">Контакты</li>
+      </ol>
+
+      <form id="f" novalidate autocomplete="on">
+        <div class="step on" data-step="1">
+          <h3>Что хотите сделать?</h3>
+          <fieldset data-opt="goal">
+            <legend>Задача</legend>
+            <div class="opts big">
+              <label class="opt"><input type="radio" name="goal" id="g_buy" value="Купить"><span>Купить квартиру<small>для жизни</small></span></label>
+              <label class="opt"><input type="radio" name="goal" id="g_swap" value="Продать и купить"><span>Продать и купить<small>обмен, трейд-ин</small></span></label>
+              <label class="opt"><input type="radio" name="goal" id="g_sell" value="Продать"><span>Продать квартиру<small>быстро и выгодно</small></span></label>
+              <label class="opt"><input type="radio" name="goal" id="g_inv" value="Инвестиция"><span>Инвестировать<small>сохранить и заработать</small></span></label>
+            </div>
+            <p class="err">Выберите задачу</p>
+          </fieldset>
+          <fieldset data-opt="market" id="fsMarket">
+            <legend>Какое жильё смотрите?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="market" id="m_new" value="Новостройка"><span>Новостройка</span></label>
+              <label class="opt"><input type="radio" name="market" id="m_sec" value="Вторичка"><span>Вторичка</span></label>
+              <label class="opt"><input type="radio" name="market" id="m_any" value="Пока не знаю"><span>Пока не знаю — подскажите</span></label>
+            </div>
+            <p class="err">Выберите вариант</p>
+          </fieldset>
+          <div class="nav"><button type="button" class="pill bl" data-next>Далее</button></div>
+        </div>
+
+        <div class="step" data-step="2">
+          <h3 id="s2title">Какую квартиру ищете?</h3>
+          <p class="sub">Можно выбрать несколько вариантов.</p>
+          <fieldset data-opt="rooms">
+            <legend>Комнат</legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="rooms" id="r_s" value="Студия"><span>Студия</span></label>
+              <label class="opt"><input type="checkbox" name="rooms" id="r_1" value="1"><span>1</span></label>
+              <label class="opt"><input type="checkbox" name="rooms" id="r_2" value="2"><span>2</span></label>
+              <label class="opt"><input type="checkbox" name="rooms" id="r_3" value="3"><span>3</span></label>
+              <label class="opt"><input type="checkbox" name="rooms" id="r_4" value="4+"><span>4+</span></label>
+              <label class="opt"><input type="checkbox" name="rooms" id="r_h" value="Дом"><span>Дом, таунхаус</span></label>
+            </div>
+            <p class="err">Выберите хотя бы один вариант</p>
+          </fieldset>
+          <fieldset>
+            <legend id="areaLegend">Где? <small>необязательно</small></legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="area" id="a_msk" value="Москва"><span>Москва</span></label>
+              <label class="opt"><input type="checkbox" name="area" id="a_new" value="Новая Москва"><span>Новая Москва</span></label>
+              <label class="opt"><input type="checkbox" name="area" id="a_mo" value="Подмосковье"><span>Подмосковье</span></label>
+              <label class="opt"><input type="checkbox" name="area" id="a_any" value="Не важно"><span>Не важно</span></label>
+            </div>
+          </fieldset>
+          <fieldset data-opt="budget">
+            <legend id="budgetLegend">Бюджет, млн ₽</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="budget" id="b_1" value="до 10 млн"><span>до 10</span></label>
+              <label class="opt"><input type="radio" name="budget" id="b_2" value="10–15 млн"><span>10–15</span></label>
+              <label class="opt"><input type="radio" name="budget" id="b_3" value="15–20 млн"><span>15–20</span></label>
+              <label class="opt"><input type="radio" name="budget" id="b_4" value="20–30 млн"><span>20–30</span></label>
+              <label class="opt"><input type="radio" name="budget" id="b_5" value="30–50 млн"><span>30–50</span></label>
+              <label class="opt"><input type="radio" name="budget" id="b_6" value="50–100 млн"><span>50–100</span></label>
+              <label class="opt"><input type="radio" name="budget" id="b_7" value="от 100 млн"><span>от 100</span></label>
+            </div>
+            <p class="err">Выберите примерный бюджет</p>
+          </fieldset>
+          <fieldset data-opt="pay" id="fsPay">
+            <legend>Как планируете оплачивать?</legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="pay" id="p_mort" value="Ипотека"><span>Ипотека</span></label>
+              <label class="opt"><input type="checkbox" name="pay" id="p_inst" value="Рассрочка"><span>Рассрочка</span></label>
+              <label class="opt"><input type="checkbox" name="pay" id="p_cash" value="Свои средства"><span>Свои средства</span></label>
+              <label class="opt"><input type="checkbox" name="pay" id="p_mat" value="Маткапитал"><span>Маткапитал</span></label>
+              <label class="opt"><input type="checkbox" name="pay" id="p_sub" value="Сертификат, субсидия"><span>Сертификат, субсидия</span></label>
+              <label class="opt"><input type="checkbox" name="pay" id="p_idk" value="Пока не знаю"><span>Пока не знаю</span></label>
+            </div>
+            <p class="err">Выберите хотя бы один способ</p>
+          </fieldset>
+          <fieldset id="fsDown" hidden>
+            <legend>Первоначальный взнос <small>необязательно</small></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="down" id="d_0" value="Нет взноса"><span>Нет</span></label>
+              <label class="opt"><input type="radio" name="down" id="d_1" value="до 20%"><span>до 20%</span></label>
+              <label class="opt"><input type="radio" name="down" id="d_2" value="20–30%"><span>20–30%</span></label>
+              <label class="opt"><input type="radio" name="down" id="d_3" value="30–50%"><span>30–50%</span></label>
+              <label class="opt"><input type="radio" name="down" id="d_4" value="больше 50%"><span>больше 50%</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="fsSell">
+            <legend>Нужно продать свою квартиру для покупки?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="sellOwn" id="so_y" value="Да"><span>Да</span></label>
+              <label class="opt"><input type="radio" name="sellOwn" id="so_n" value="Нет"><span>Нет</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Когда планируете сделку? <small>необязательно</small></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="when" id="w_1" value="В ближайший месяц"><span>В этом месяце</span></label>
+              <label class="opt"><input type="radio" name="when" id="w_3" value="1–3 месяца"><span>1–3 месяца</span></label>
+              <label class="opt"><input type="radio" name="when" id="w_6" value="3–6 месяцев"><span>3–6 месяцев</span></label>
+              <label class="opt"><input type="radio" name="when" id="w_x" value="Пока изучаю"><span>Пока изучаю</span></label>
+            </div>
+          </fieldset>
+          <div class="nav"><button type="button" class="back" data-back>Назад</button><button type="button" class="pill bl" data-next>Далее</button></div>
+        </div>
+
+        <div class="step" data-step="3">
+          <h3>Когда удобно встретиться?</h3>
+          <p class="sub">Консультация онлайн, 60 минут. Время московское.</p>
+          <label class="now" for="asap" id="asapWrap" hidden><input type="checkbox" id="asap" name="asap"><span>Готов(а) пообщаться прямо сейчас<small>Если эксперт свободен, свяжемся раньше выбранного времени</small></span></label>
+          <fieldset data-req="day">
+            <legend>День</legend>
+            <div class="days" id="days" role="radiogroup" aria-label="День консультации"></div>
+            <p class="err">Выберите день</p>
+          </fieldset>
+          <fieldset data-req="slot">
+            <legend>Время</legend>
+            <div class="times" id="times" role="radiogroup" aria-label="Время консультации"></div>
+            <p class="err">Выберите время</p>
+          </fieldset>
+          <div class="nav"><button type="button" class="back" data-back>Назад</button><button type="button" class="pill bl" data-next>Далее</button></div>
+        </div>
+
+        <div class="step" data-step="4">
+          <h3>Куда прислать подтверждение?</h3>
+          <p class="sub">Подтвердим время, договоримся, где удобнее созвониться, и пришлём ссылку на встречу.</p>
+          <div class="recap" id="recap"></div>
+          <div class="alert" id="alert"></div>
+          <label class="f" for="name" data-req="name">Как к вам обращаться
+            <input class="txt" id="name" name="name" type="text" autocomplete="given-name" placeholder="Имя" maxlength="60">
+            <span class="err">Напишите имя</span>
+          </label>
+          <label class="f" for="phone" data-req="phone">Телефон
+            <input class="txt" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18">
+            <span class="err">Проверьте номер: нужно 10 цифр после +7</span>
+          </label>
+          <label class="f" for="tg" id="tgWrap" hidden>Ник в Telegram <small>если номер скрыт</small>
+            <input class="txt" id="tg" name="tg" type="text" autocomplete="off" placeholder="@username" maxlength="40">
+          </label>
+          <label class="f" for="comment">Что ещё важно? <small>необязательно</small>
+            <textarea id="comment" name="comment" maxlength="800" placeholder="Например: рядом школа и метро, сдача до 2028 года, своя квартира в ипотеке"></textarea>
+          </label>
+          <div class="hp" aria-hidden="true"><label for="website">Сайт</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div data-req="consent">
+            <label class="check" for="consent"><input type="checkbox" id="consent" name="consent"><span>Даю согласие на обработку персональных данных и связь со мной по указанному номеру. С <a id="policyLink" href="#" target="_blank" rel="noopener" hidden>Политикой конфиденциальности</a> ознакомлен(а)</span></label>
+            <p class="err" style="margin-top:-8px;margin-bottom:12px">Нужно согласие, чтобы мы могли с вами связаться</p>
+          </div>
+          <div class="nav"><button type="button" class="back" data-back>Назад</button><button type="submit" class="pill or" id="send">Записаться на консультацию</button></div>
+        </div>
+      </form>
+
+      <div class="done-box send-box" id="sendBox" hidden>
+        <p class="step-n">Последний шаг</p>
+        <h3 id="sendTitle">Отправьте заявку эксперту</h3>
+        <p>Нажмите кнопку — откроется чат с Александриной, текст заявки уже будет написан. Останется нажать <b>«Отправить»</b>, и мы подтвердим время.</p>
+        <div class="when"><span>Консультация</span><b id="sendWhen"></b><span>Онлайн, 60 минут</span></div>
+        <div class="send-btns">
+          <a class="pill tgb" id="sendTg" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.2zM9.6 14.3l-.4 4-1.4-4.6 10.9-6.9-9.1 7.5z"/></svg>Отправить в Telegram</a>
+          <a class="pill wab" id="sendWa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg>Отправить в WhatsApp</a>
+        </div>
+        <p class="send-alt">Нет Telegram и WhatsApp? Позвоните: <a id="sendCall" href="#"></a></p>
+      </div>
+      <div class="done-box" id="done" hidden>
+        <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 id="doneTitle">Вы записаны!</h3>
+        <p>Мы свяжемся с вами, подтвердим время и пришлём ссылку на встречу. До консультации эксперт изучит ваш запрос.</p>
+        <div class="when"><span>Консультация</span><b id="doneWhen"></b><span id="doneFmt"></span></div>
+        <p><b>Чтобы встреча дала максимум, подготовьте:</b></p>
+        <ul>
+          <li>сколько готовы вносить сразу и комфортный ежемесячный платёж;</li>
+          <li>если продаёте квартиру — адрес, площадь, есть ли ипотека или обременение;</li>
+          <li>список ЖК или районов, которые уже присмотрели, если есть.</li>
+        </ul>
+        <div class="row">
+          <a class="pill or" id="gcal" href="#" target="_blank" rel="noopener">Добавить в календарь</a>
+          <a class="pill lt" id="ics" href="#" download="konsultaciya-prostor.ics">Файл .ics</a>
+          <a class="pill pe" id="channel" href="#" target="_blank" rel="noopener" hidden>Наш Telegram-канал</a>
+        </div>
+        <p class="demo" id="demoNote" hidden>Демо-режим: адрес обработчика заявок ещё не указан, поэтому заявка никуда не отправлена.</p>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Что вы получите за час</h2>
+    <p class="intro">Мы каждый день работаем с застройщиками, банками и вторичным рынком. Поэтому за одну встречу сводим всё, что вы бы собирали неделями.</p>
+    <div class="deliver">
+      <article><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#1879D4" stroke-width="2" stroke-linejoin="round"><path d="M3 21V9l6-4v16M9 21V3l12 5v13M2 21h20"/><path d="M13 10h2M13 14h2M17 12h1M17 16h1" stroke="#FA7C03"/></svg></div><h3>Подборка ЖК и районов</h3><p>Только варианты, которые проходят по бюджету, локации, срокам сдачи и вашим требованиям.</p></article>
+      <article><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#1879D4" stroke-width="2" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6" stroke="#FA7C03"/></svg></div><h3>Условия покупки</h3><p>Актуальные скидки, акции, рассрочки и ипотечные программы застройщиков и банков.</p></article>
+      <article><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#1879D4" stroke-width="2" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8v4H8z"/><path d="M8.5 14h1M12 14h1M15 14h.5M8.5 18h1M12 18h1" stroke="#FA7C03" stroke-linecap="round"/></svg></div><h3>Расчёт платежей</h3><p>Посчитаем ежемесячный платёж, первоначальный взнос и переплату для каждого варианта.</p></article>
+      <article><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#1879D4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h15l-4-4M21 15H6l4 4"/></svg></div><h3>План по вашей квартире</h3><p>Оценим, за сколько и как быстро её можно продать, и как совместить продажу с покупкой через трейд-ин.</p></article>
+    </div>
+    <div class="sec-cta"><a class="pill or" href="#book" data-go>Записаться на консультацию</a></div>
+  </section>
+
+  <section>
+    <h2>«Простор» — 26 лет на рынке Москвы и области</h2>
+    <div class="stats">
+      <div><b>26 лет</b><span>на рынке. Ответственность застрахована — ни одного страхового случая</span></div>
+      <div><b>Все</b><span>застройщики Москвы и Московской области в одной консультации</span></div>
+      <div><b>97%</b><span>одобрения ипотеки у наших клиентов</span></div>
+      <div><b>№1</b><span>в рейтинге агентств недвижимости TrendAgent</span></div>
+    </div>
+    <p class="awards">ТОП-25 агентств недвижимости России по версии ДомКлик · Лучшая риэлторская компания на первичном и вторичном рынке — МЖК 2022 и 2023 · <a href="https://www.naprostore.ru/" target="_blank" rel="noopener">naprostore.ru</a></p>
+    <div class="sec-cta"><a class="pill or" href="#book" data-go>Записаться на консультацию</a></div>
+  </section>
+
+  <section class="expert">
+    <figure><img src="expert.jpg" alt="Александрина Саяпина" width="900" height="1200" loading="lazy"></figure>
+    <div>
+      <h2>Консультации проводят Александрина Саяпина и её команда</h2>
+      <p class="role">Директор департамента брокериджа ГК «Простор-недвижимость»</p>
+      <p class="bio">Прошла путь от стажёра до директора департамента и повысила эффективность работы с застройщиками и банками в 10+ раз. Поэтому знает актуальные условия, скидки и ипотечные программы раньше, чем они появляются в рекламе.</p>
+      <p class="bio">На встречу подключится Александрина или эксперт из её команды — лучшие специалисты департамента, которые работают по её методике, с теми же застройщиками и банками.</p>
+      <div class="tabs"><span>Лучший ипотечный брокер России</span><span>7+ лет в «Просторе»</span><span>Новостройки и трейд-ин</span></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <h2>Отзывы клиентов</h2>
+    <p class="intro">Более 2&nbsp;000 отзывов на сайте «Простора». Несколько — о работе Александрины и экспертов её команды.</p>
+    <div class="revs three">
+        <blockquote><p>«Два года пробовали купить квартиру в ипотеку, но ничего не получалось. Её позитивный настрой, чёткий план действий, высокий уровень профессионализма привели нас к удачной сделке. За 1,5 месяца мы успели получить одобрение ипотеки, найти объект, зарегистрировать право собственности и заселиться».</p><cite><b>Григорий Б.</b>, покупатель · отзыв на naprostore.ru</cite></blockquote>
+        <blockquote><p>«Помогла приобрести квартиру с использованием семейной ипотеки и материнского капитала. Через 3 недели подписали ДДУ, а уже после Нового года получили ключи. Быстро. Качественно. Комфортно».</p><cite><b>Анна</b>, покупатель · отзыв на naprostore.ru</cite></blockquote>
+        <blockquote><p>«Год смотрели квартиры на Авито и никак не могли определиться. Вроде бы даже сделали выбор, но сомневались — и правильно делали. Когда обратились к Александрине, купили квартиру с таким же платежом, но гораздо лучше. Александрина превзошла все наши ожидания. Лично рекомендую: всем знакомым и друзьям буду советовать только её команду».</p><cite><b>Евгений</b>, покупатель</cite></blockquote>
+    </div>
+    <details class="more-revs" id="teamRevs"><summary><span class="pill lt">Ещё отзывы о команде</span></summary>
+      <div class="revs two">
+        <blockquote><p>«Мне очень повезло с сопровождением сделок. Было много сложных вводных, но Алла поддерживала и как профессионал вывела нас к лучшему результату. Доверять своему риелтору очень важно, и Алла именно тот человек, который справится с любой задачей максимально компетентно и бережно!»</p><cite><b>Элеонора</b>, клиент · о работе эксперта Аллы Буглаевой · <a href="https://www.naprostore.ru/realtors/15789" target="_blank" rel="noopener">отзыв на naprostore.ru</a></cite></blockquote>
+        <blockquote><p>«Алла — профессионал высшего класса! Огромный опыт, умение вести переговоры, мёртвая хватка, когда это необходимо. Я была и продавцом, и покупателем: все сделки и показы — в спокойной обстановке, исчерпывающие ответы на все вопросы. Спасибо за наши новые квартиры!»</p><cite><b>Ольга Л.</b>, продавец и покупатель · о работе эксперта Аллы Буглаевой · <a href="https://www.naprostore.ru/realtors/15789" target="_blank" rel="noopener">отзыв на naprostore.ru</a></cite></blockquote>
+        <blockquote><p>«Елена всё доходчиво объясняла, советовала, терпеливо ждала. Спасибо огромное за помощь в выборе квартиры и огромную поддержку. Без вас у нас бы ничего не получилось.»</p><cite><b>Гульчехра</b>, продавец и покупатель · о работе эксперта Елены Паничкиной · <a href="https://www.naprostore.ru/realtors/15800" target="_blank" rel="noopener">отзыв на naprostore.ru</a></cite></blockquote>
+        <blockquote><p>«Огромная благодарность за помощь в приобретении квартиры в ипотеку. Елена всегда была на связи и занималась сбором документов, так что мы потратили время только на то, чтобы приехать в банк и подписать документы. Задача была выполнена идеально.»</p><cite><b>Инна Р.</b>, покупатель · о работе эксперта Елены Паничкиной · <a href="https://www.naprostore.ru/realtors/15800" target="_blank" rel="noopener">отзыв на naprostore.ru</a></cite></blockquote>
+      </div>
+    </details>
+    <div class="sec-cta row"><a class="pill or" href="#book" data-go>Записаться на консультацию</a><a class="lnk" href="https://www.naprostore.ru/realtors/15313" target="_blank" rel="noopener">Все отзывы на naprostore.ru →</a></div>
+  </section>
+
+  <section>
+    <h2>Как это проходит</h2>
+    <ol class="flow">
+      <li><span class="t">1 минута</span><h3>Заявка</h3><p>Отвечаете на несколько вопросов и выбираете удобное время.</p></li>
+      <li><span class="t">До встречи</span><h3>Подготовка</h3><p>Эксперт изучает ваш запрос и заранее собирает подходящие варианты.</p></li>
+      <li><span class="t">60 минут</span><h3>Консультация</h3><p>Онлайн разбираем ситуацию, показываем варианты и считаем платежи.</p></li>
+      <li><span class="t">После</span><h3>Готовое решение</h3><p>Вы знаете, что покупать и как. Если нужно — сопровождаем до сделки.</p></li>
+    </ol>
+    <div class="sec-cta"><a class="pill or" href="#book" data-go>Записаться на консультацию</a></div>
+  </section>
+
+  <section>
+    <h2>Самостоятельно или с экспертом</h2>
+    <div class="vs">
+      <div>
+        <h3>Ищете сами</h3>
+        <p class="bar-l">Время на выбор: <b>недели и месяцы</b></p>
+        <div class="meter"><i style="width:100%;background:#B8C1C9"></i></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9ECF1"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#6B7379" stroke-width="2" stroke-linecap="round"/></svg>Десятки сайтов, объявлений и звонков в отделы продаж</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9ECF1"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#6B7379" stroke-width="2" stroke-linecap="round"/></svg>Каждый застройщик хвалит только свой проект</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9ECF1"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#6B7379" stroke-width="2" stroke-linecap="round"/></svg>Скрытые акции и условия рассрочки узнаёте не сразу</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9ECF1"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#6B7379" stroke-width="2" stroke-linecap="round"/></svg>Продажа своей квартиры и покупка новой не стыкуются по срокам</li>
+        </ul>
+      </div>
+      <div class="us">
+        <h3>С консультацией «Простора»</h3>
+        <p class="bar-l">Время на выбор: <b>1 час</b></p>
+        <div class="meter"><i style="width:8%;background:var(--orange)"></i></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1879D4"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Весь рынок Москвы и области в одном разговоре</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1879D4"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Сравниваем проекты разных застройщиков между собой</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1879D4"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Точные условия и расчёт платежа по каждому варианту</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1879D4"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Продажа и покупка в одной схеме, включая трейд-ин</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sec-cta"><a class="pill or" href="#book" data-go>Записаться на консультацию</a></div>
+  </section>
+
+  <section>
+    <h2>Частые вопросы</h2>
+    <div class="faq" id="faq">
+      <details><summary>Сколько стоит консультация?</summary><p>Консультация бесплатная, и вы ни к чему не обязываетесь: решение, покупать ли и с кем работать дальше, остаётся за вами. При покупке новостройки подбор и сопровождение для вас тоже бесплатны — наши услуги оплачивает застройщик, а цена квартиры для вас не меняется.</p></details>
+      <details><summary>Кто проведёт консультацию?</summary><p>Александрина Саяпина или эксперт из её команды департамента брокериджа. Каждый работает по одной методике, со всеми застройщиками и банками-партнёрами, поэтому качество консультации одинаковое.</p></details>
+      <details><summary>Почему не пойти сразу в отдел продаж застройщика?</summary><p>Отдел продаж покажет только свои проекты. Мы работаем со всеми застройщиками Москвы и Подмосковья, сравниваем варианты между собой и можем согласовать для вас индивидуальную скидку. Если забронировать квартиру самостоятельно, такие условия обычно уже недоступны.</p></details>
+      <details><summary>Нужно ли что-то готовить?</summary><p>Достаточно ответов из анкеты. Если хотите получить максимум, держите под рукой сумму, которую готовы внести сразу, комфортный ежемесячный платёж и, если продаёте квартиру, её адрес и площадь.</p></details>
+      <details><summary>Я ещё не решил, новостройка или вторичка. Мне подойдёт?</summary><p>Да, это частый запрос. Сравним оба варианта под ваш бюджет и задачи: сроки, платежи, расположение — и вы увидите, что выгоднее именно вам.</p></details>
+      <details><summary>У меня есть квартира, её нужно продать. Что делать?</summary><p>Расскажите о ней в анкете. На консультации оценим её стоимость, срок продажи и предложим схему, при которой продажа и покупка совпадут по времени, в том числе через трейд-ин у застройщика.</p></details>
+      <details><summary>Как проходит встреча?</summary><p>Онлайн: видеозвонок в Яндекс Телемосте, Telegram, WhatsApp или обычный звонок — как вам удобнее. Эксперт показывает экран с вариантами и расчётами. Встреча длится около часа.</p></details>
+      <details><summary>Что если нужно перенести время?</summary><p>Просто напишите или позвоните нам — подберём другое время.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Час, который сэкономит месяцы поиска</h2>
+      <p>Выберите удобное время — эксперт подготовится к встрече под ваш запрос.</p>
+    </div>
+    <a class="pill or" href="#book" data-go>Записаться на консультацию</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="panel">
+    <img src="logo.png" alt="Простор Недвижимость" width="420" height="110">
+    <div id="footInfo"></div>
+  </div>
+</footer>
+
+<a class="pill or fab mob-only" id="fab" href="#book" data-go>Записаться на консультацию</a>
+
+<script>
+{
+/* ============================================================
+   НАСТРОЙКИ — меняйте только этот блок
+   ============================================================ */
+const CONFIG = {
+  // Куда отправлять заявки: адрес обработчика (см. ИНСТРУКЦИЯ-ДЛЯ-IT.md), например '/konsultaciya-api/lead.php'.
+  // Пока пусто — клиент сам отправляет заявку в Telegram или WhatsApp (кнопки на последнем шаге).
+  endpoint: '',
+  // Занятые слоты (где уже 5 записей) отдаёт тот же обработчик: оставьте true
+  busyFromEndpoint: true,
+  // Контакты (пустые не показываются)
+  phone: '+7 (961) 103-17-97',
+  telegram: 'a_sayapina',              // ник для связи, без @
+  whatsapp: '79611031797',              // только цифры
+  channel: 'https://t.me/novostroy_prostor',
+  policyUrl: 'https://www.naprostore.ru/policy',
+  legal: 'Агентство недвижимости «Простор», Москва',
+  metrika: 0,           // номер отдельного счётчика Яндекс Метрики
+  // Расписание консультаций (московское время)
+  daysAhead: 14,                 // на сколько дней вперёд можно записаться
+  workDays: [0,1,2,3,4,5,6],     // каждый день: 0 — воскресенье, 1 — понедельник ... 6 — суббота
+  hours: ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'], // последняя встреча 19:00–20:00
+  minLeadMinutes: 1,             // ближайший слот — следующий после текущего времени (в 12:30 доступно 13:00)
+  workFrom: 10, workTo: 20,      // когда показывать отметку «Готов пообщаться прямо сейчас»
+  durationMin: 60
+};
+/* ============================================================ */
+
+const $=id=>document.getElementById(id);
+const f=$('f');
+const KEY='prostor-consult-draft-v1';
+const WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONs=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- аналитика ---------- */
+const goal=g=>{try{if(CONFIG.metrika&&window.ym)ym(CONFIG.metrika,'reachGoal',g)}catch(e){}};
+if(CONFIG.metrika){
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+  ym(CONFIG.metrika,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+}
+
+/* ---------- метки источника: из какого видео пришёл человек ---------- */
+const src=(()=>{
+  const q=new URLSearchParams(location.search),o={};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','v'].forEach(k=>{if(q.get(k))o[k]=q.get(k).slice(0,120)});
+  try{if(Object.keys(o).length)sessionStorage.setItem('prostor-src',JSON.stringify(o));else Object.assign(o,JSON.parse(sessionStorage.getItem('prostor-src')||'{}'))}catch(e){}
+  if(document.referrer)o.referrer=document.referrer.slice(0,200);
+  return o;
+})();
+
+/* ---------- контакты на странице ---------- */
+const waLink=t=>CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp}${t?'?text='+encodeURIComponent(t):''}`:'';
+const tgLink=()=>CONFIG.telegram?`https://t.me/${CONFIG.telegram}`:'';
+if(CONFIG.phone){const a=$('topContact');a.hidden=false;a.href='tel:'+CONFIG.phone.replace(/[^\d+]/g,'');$('topContactText').textContent=CONFIG.phone}
+if(CONFIG.policyUrl){$('policyLink').hidden=false;$('policyLink').href=CONFIG.policyUrl}
+{
+  const ic=[];
+  if(CONFIG.telegram)ic.push(`<a class="tg" href="${esc(tgLink())}" target="_blank" rel="noopener" aria-label="Написать в Telegram" data-g="contact_tg"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.4 4.2L2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 5.6c.3-1.3-.5-1.9-1.6-1.4zM8.3 13.9l10-6.3c.5-.3.9-.1.5.2l-8.6 7.7-.3 3.6-1.6-5.2z"/></svg></a>`);
+  if(CONFIG.phone)ic.push(`<a class="cl" href="tel:${esc(CONFIG.phone.replace(/[^\d+]/g,''))}" aria-label="Позвонить" data-g="contact_call"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>`);
+  if(CONFIG.whatsapp)ic.push(`<a class="wa" href="${esc(waLink('Здравствуйте! Хочу записаться на консультацию'))}" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" data-g="contact_wa"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg></a>`);
+  $('icons').innerHTML=ic.join('');
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(a)goal(a.dataset.g)});
+}
+if(CONFIG.channel){$('channel').hidden=false;$('channel').href=CONFIG.channel}
+{
+  const parts=[];
+  if(CONFIG.legal)parts.push(esc(CONFIG.legal));
+  if(CONFIG.phone)parts.push(`<a href="tel:${esc(CONFIG.phone.replace(/[^\d+]/g,''))}">${esc(CONFIG.phone)}</a>`);
+  if(CONFIG.telegram)parts.push(`<a href="${esc(tgLink())}" target="_blank" rel="noopener">Telegram</a>`);
+  if(CONFIG.whatsapp)parts.push(`<a href="${esc(waLink(''))}" target="_blank" rel="noopener">WhatsApp</a>`);
+  if(CONFIG.policyUrl)parts.push(`<a href="${esc(CONFIG.policyUrl)}" target="_blank" rel="noopener">Политика конфиденциальности</a>`);
+  parts.push('Москва и Московская область');
+  $('footInfo').innerHTML=parts.join(' · ');
+}
+
+/* ---------- состояние ---------- */
+let step=1;
+const val=n=>{const e=f.querySelector(`[name="${n}"]:checked`);return e?e.value:''};
+const vals=n=>[...f.querySelectorAll(`[name="${n}"]:checked`)].map(e=>e.value);
+
+/* ---------- календарь ---------- */
+const msk=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value;return {y:g('year'),m:g('month'),d:g('day'),h:g('hour')%24,mi:g('minute')}};
+const dayKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+let busy=new Set();
+const now=msk();
+const nowMin=Date.UTC(now.y,now.m-1,now.d,now.h,now.mi)/6e4;
+const slotMin=(dk,t)=>{const [y,m,d]=dk.split('-').map(Number),[h,mi]=t.split(':').map(Number);return Date.UTC(y,m-1,d,h,mi)/6e4};
+const freeTimes=dk=>CONFIG.hours.filter(t=>slotMin(dk,t)-nowMin>=CONFIG.minLeadMinutes&&!busy.has(dk+'T'+t));
+const days=[];
+for(let i=0;i<CONFIG.daysAhead+7&&days.length<CONFIG.daysAhead;i++){
+  const d=new Date(now.y,now.m-1,now.d+i);
+  if(CONFIG.workDays.includes(d.getDay()))days.push(d);
+}
+function drawDays(){
+  const cur=val('day');
+  $('days').innerHTML=days.map((d,i)=>{
+    const k=dayKey(d),n=freeTimes(k).length,lbl=i===0&&d.getDate()===now.d?'Сегодня':WD[d.getDay()];
+    return `<label class="opt"><input type="radio" name="day" id="day_${k}" value="${k}" ${n?'':'disabled'} ${cur===k?'checked':''}><span><i>${lbl}</i><b>${d.getDate()}</b><i>${MONs[d.getMonth()]}</i></span></label>`;
+  }).join('');
+  if(!val('day')){const first=$('days').querySelector('input:not(:disabled)');if(first)first.checked=true}
+  drawTimes();
+}
+function drawTimes(){
+  const dk=val('day'),cur=val('slot');
+  if(!dk){$('times').innerHTML='';return}
+  const free=new Set(freeTimes(dk));
+  $('times').innerHTML=CONFIG.hours.map(t=>`<label class="opt"><input type="radio" name="slot" id="slot_${t.replace(':','')}" value="${t}" ${free.has(t)?'':'disabled'} ${cur===t&&free.has(t)?'checked':''}><span>${t}</span></label>`).join('');
+}
+$('days').addEventListener('change',()=>{drawTimes();save()});
+const loadBusy=()=>CONFIG.endpoint&&CONFIG.busyFromEndpoint?fetch(CONFIG.endpoint,{cache:'no-store'}).then(r=>r.json()).then(a=>{if(Array.isArray(a)){busy=new Set(a.map(String));drawDays();showNext()}}).catch(()=>{}):Promise.resolve();
+loadBusy();
+if(now.h>=CONFIG.workFrom&&now.h<CONFIG.workTo)$('asapWrap').hidden=false;
+function showNext(){
+  for(let i=0;i<days.length;i++){const k=dayKey(days[i]),t=freeTimes(k)[0];if(t){
+    const d=days[i],isToday=k===dayKey(new Date(now.y,now.m-1,now.d)),isTom=k===dayKey(new Date(now.y,now.m-1,now.d+1));
+    const w=isToday?'сегодня':isTom?'завтра':`${WD[d.getDay()].toLowerCase()}, ${d.getDate()} ${MON[d.getMonth()]}`;
+    $('nextSlot').innerHTML=`Ближайшее время: <b>${esc(w)} в ${esc(t)}</b>`;return}}
+}
+showNext();
+const whenText=()=>{const dk=val('day'),t=val('slot');if(!dk||!t)return '';const [y,m,d]=dk.split('-').map(Number),dt=new Date(y,m-1,d);return `${WD[dt.getDay()].toLowerCase()}, ${d} ${MON[m-1]}, ${t} (МСК)`};
+
+/* ---------- логика полей ---------- */
+function adapt(){
+  const g=val('goal'),sell=g==='Продать';
+  $('fsMarket').hidden=sell;
+  $('s2title').textContent=sell?'Расскажите о вашей квартире':g==='Инвестиция'?'Во что хотите вложиться?':'Какую квартиру ищете?';
+  $('budgetLegend').textContent=sell?'Ожидаемая цена':'Бюджет';
+  $('areaLegend').innerHTML=sell?'Где квартира? <small>необязательно</small>':'Где? <small>необязательно</small>';
+  $('fsPay').hidden=sell;
+  $('fsSell').hidden=sell||g==='Продать и купить';
+  $('fsDown').hidden=sell||!vals('pay').includes('Ипотека');
+}
+f.addEventListener('change',e=>{
+  // «Не важно» и «Пока не знаю» снимают остальные галочки и наоборот
+  const t=e.target;
+  if(t.type==='checkbox'&&(t.value==='Не важно'||t.value==='Пока не знаю')&&t.checked)f.querySelectorAll(`[name="${t.name}"]`).forEach(x=>{if(x!==t)x.checked=false});
+  else if(t.type==='checkbox'&&t.checked)f.querySelectorAll(`[name="${t.name}"]`).forEach(x=>{if(x.value==='Не важно'||x.value==='Пока не знаю')x.checked=false});
+  const box=t.closest('[data-req]');if(box)box.classList.remove('bad');
+  adapt();save();
+});
+// на шаге 1 после выбора задачи и типа жилья — сразу дальше
+f.addEventListener('change',e=>{
+  if(step===1&&(e.target.name==='market'||(e.target.name==='goal'&&e.target.value==='Продать')))setTimeout(()=>{if(step===1&&check(1))go(2)},220);
+});
+
+/* ---------- телефон ---------- */
+const phone=$('phone');
+const digits=v=>{let d=v.replace(/\D/g,'');if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;return d.slice(0,11)};
+const fmt=d=>{const r=d.slice(1);let o='+7';if(r.length)o+=' ('+r.slice(0,3);if(r.length>=3)o+=')';if(r.length>3)o+=' '+r.slice(3,6);if(r.length>6)o+='-'+r.slice(6,8);if(r.length>8)o+='-'+r.slice(8,10);return o};
+phone.addEventListener('input',()=>{if(!phone.value.replace(/\D/g,'')){phone.value='';return}phone.value=fmt(digits(phone.value))});
+phone.addEventListener('focus',()=>{if(!phone.value)phone.value='+7 ('});
+phone.addEventListener('blur',()=>{if(phone.value.replace(/\D/g,'').length<=1)phone.value=''});
+['name','phone','consent'].forEach(id=>$(id).addEventListener('input',()=>{const b=$(id).closest('[data-req]');if(b)b.classList.remove('bad')}));
+
+/* ---------- проверка шага ---------- */
+function check(n){
+  const s=f.querySelector(`.step[data-step="${n}"]`);let ok=true,firstBad=null;
+  s.querySelectorAll('[data-req]').forEach(b=>{
+    if(b.closest('[hidden]'))return;
+    const r=b.dataset.req;let good;
+    if(r==='name')good=$('name').value.trim().length>=2;
+    else if(r==='phone')good=digits(phone.value).length===11&&phone.value.replace(/\D/g,'').length>=11;
+    else if(r==='consent')good=$('consent').checked;
+    else good=vals(r).length>0;
+    if(r==='slot'&&!good)b.querySelector('.err').textContent='Выберите время';
+    b.classList.toggle('bad',!good);
+    if(!good){ok=false;firstBad=firstBad||b}
+  });
+  if(firstBad)firstBad.scrollIntoView({block:'center',behavior:'smooth'});
+  return ok;
+}
+
+/* ---------- шаги ---------- */
+let started=false;
+function go(n){
+  step=n;
+  f.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
+  $('prog').querySelectorAll('li').forEach(l=>{const k=+l.dataset.s;l.className=k===n?'on':k<n?'done':''});
+  if(n===3)drawDays();
+  if(n===4)$('recap').innerHTML=recap();
+  goal('step_'+n);
+  const top=$('book').getBoundingClientRect().top;
+  if(top<0||top>innerHeight*.6)$('book').scrollIntoView({block:'start',behavior:'smooth'});
+  save();
+}
+f.addEventListener('click',e=>{
+  if(e.target.closest('[data-next]')){if(check(step)){if(!started){started=true;goal('form_start')}go(step+1)}}
+  if(e.target.closest('[data-back]'))go(step-1);
+});
+function recap(){
+  const g=val('goal'),p=[];
+  if(g)p.push(`<b>${esc(g)}</b>`);if(val('market')&&g!=='Продать')p.push(esc(val('market')));
+  const r=vals('rooms');if(r.length)p.push('комнат: '+esc(r.join(', ')));
+  if(val('budget'))p.push(esc(val('budget')));
+  const pay=vals('pay');if(pay.length&&g!=='Продать')p.push(esc(pay.join(', ').toLowerCase()));
+  return (p.length?p.join(' · ')+'<br>':'')+`Консультация: <b>${esc(whenText())}</b>`+($('asap').checked?'<br><b>Готовы пообщаться прямо сейчас</b>':'');
+}
+
+/* ---------- черновик ---------- */
+function snapshot(){
+  const o={step};
+  f.querySelectorAll('input,textarea').forEach(e=>{if(e.id==='website')return;if(e.type==='radio'||e.type==='checkbox'){if(e.checked)o[e.id]=true}else if(e.value)o[e.id]=e.value});
+  return o;
+}
+function save(){const o=snapshot();try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function restore(o){
+  if(!o||typeof o!=='object')return;
+  Object.entries(o).forEach(([k,v])=>{if(k==='step'||k.startsWith('day_')||k.startsWith('slot_'))return;const e=$(k);if(!e)return;if(e.type==='radio'||e.type==='checkbox')e.checked=!!v;else e.value=String(v)});
+  adapt();
+  if(o.step>1&&o.step<=4){drawDays();const dk=Object.keys(o).find(k=>k.startsWith('day_'));if(dk&&$(dk)&&!$(dk).disabled){$(dk).checked=true;drawTimes();const sk=Object.keys(o).find(k=>k.startsWith('slot_'));if(sk&&$(sk)&&!$(sk).disabled)$(sk).checked=true}
+    let s=1;while(s<o.step&&checkQuiet(s))s++;step=s;f.querySelectorAll('.step').forEach(x=>x.classList.toggle('on',+x.dataset.step===s));$('prog').querySelectorAll('li').forEach(l=>{const k=+l.dataset.s;l.className=k===s?'on':k<s?'done':''});if(s===4)$('recap').innerHTML=recap()}
+}
+function checkQuiet(n){return [...f.querySelectorAll(`.step[data-step="${n}"] [data-req]`)].every(b=>{if(b.closest('[hidden]'))return true;const r=b.dataset.req;if(['name','phone','consent'].includes(r))return true;return vals(r).length>0})}
+f.addEventListener('input',save);
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>snapshot());
+const boot=d=>{let o=d&&Object.keys(d).length?d:null;if(!o){try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}restore(o);adapt();drawDays()};
+if(H&&H.ready)H.ready(boot);else boot(null);
+
+/* ---------- упрощённый режим: заявку клиент отправляет сам в Telegram / WhatsApp ---------- */
+function leadText(l){
+  const rows=[
+    l.asap?'⚡ Готов(а) пообщаться прямо сейчас':'',
+    'Здравствуйте! Хочу записаться на бесплатную консультацию.',
+    '',
+    'Время: '+(l.slotText||''),
+    l.name&&'Имя: '+l.name,
+    'Телефон: '+l.phone,
+    l.goal&&'Задача: '+l.goal,
+    l.market&&'Жильё: '+l.market,
+    l.rooms&&l.rooms.length&&'Комнат: '+l.rooms.join(', '),
+    l.area&&l.area.length&&'Где: '+l.area.join(', '),
+    l.budget&&'Бюджет: '+l.budget,
+    l.pay&&l.pay.length&&'Оплата: '+l.pay.join(', '),
+    l.down&&'Взнос: '+l.down,
+    l.sellOwn&&'Продать свою: '+l.sellOwn,
+    l.when&&'Срок: '+l.when,
+    l.comment&&'Комментарий: '+l.comment
+  ];
+  return rows.filter(x=>x!==false&&x!==undefined&&x!==null&&x!==0&&!(x===''&&false)).filter((x,i,a)=>x!==''||i===2).join('\n');
+}
+function showSend(lead,fallback){
+  const t=leadText(lead);
+  f.hidden=true;$('prog').hidden=true;$('sendBox').hidden=false;
+  $('sendTitle').textContent=fallback?'Связь со стороны сайта прервалась — отправьте заявку в мессенджер':lead.name?`${lead.name}, отправьте заявку эксперту`:'Отправьте заявку эксперту';
+  $('sendWhen').textContent=lead.slotText||'';
+  $('sendTg').href=`https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(t)}`;
+  $('sendWa').href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+  $('sendTg').hidden=!CONFIG.telegram;$('sendWa').hidden=!CONFIG.whatsapp;
+  $('sendCall').textContent=CONFIG.phone;$('sendCall').href='tel:+'+digits(CONFIG.phone);
+  const fin=how=>{goal('lead');goal('lead_'+how);setTimeout(()=>{$('sendBox').hidden=true;showDone(false,lead)},400)};
+  $('sendTg').onclick=()=>fin('tg');$('sendWa').onclick=()=>fin('wa');
+  $('fab').classList.remove('on');
+  $('book').scrollIntoView({block:'start',behavior:'smooth'});
+}
+/* ---------- отправка ---------- */
+let sending=false;
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(sending)return;
+  if(!check(4))return;
+  if($('website').value){showDone(false);return} // бот
+  const lead={
+    name:$('name').value.trim(),phone:fmt(digits(phone.value)),telegram:$('tg').value.trim(),
+    goal:val('goal'),market:val('goal')==='Продать'?'':val('market'),rooms:vals('rooms'),area:vals('area'),budget:val('budget'),
+    pay:val('goal')==='Продать'?[]:vals('pay'),down:$('fsDown').hidden?'':val('down'),sellOwn:val('goal')==='Продать и купить'?'Да':$('fsSell').hidden?'':val('sellOwn'),
+    when:val('when'),date:val('day'),time:val('slot'),slot:val('day')+'T'+val('slot'),slotText:whenText(),
+    comment:$('comment').value.trim(),asap:$('asap').checked,consent:true,source:src,page:location.href.split('#')[0].slice(0,300),createdAt:new Date().toISOString()
+  };
+  if(!CONFIG.endpoint){goal('send_screen');showSend(lead);return}
+  sending=true;const b=$('send');b.disabled=true;b.textContent='Отправляем…';$('alert').classList.remove('on');
+  let ok=false,full=false;
+  for(let i=0;i<2&&!ok&&!full;i++){
+    try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)});ok=r.ok;full=r.status===409}catch(err){ok=false}
+    if(!ok&&!full&&i===0)await new Promise(r=>setTimeout(r,1200));
+  }
+  sending=false;b.disabled=false;b.textContent='Записаться на консультацию';
+  if(ok){goal('lead');showDone(false,lead)}
+  else if(full){
+    busy.add(lead.slot);await loadBusy();
+    const sl=f.querySelector('[name="slot"]:checked');if(sl)sl.checked=false;
+    go(3);drawDays();
+    const box=f.querySelector('[data-req="slot"]');box.classList.add('bad');box.querySelector('.err').textContent='Это время только что заняли — выберите, пожалуйста, другое';
+  }
+  else{goal('send_fallback');showSend(lead,true)}
+});
+
+function showDone(demo,lead){
+  lead=lead||{};
+  f.hidden=true;$('prog').hidden=true;$('done').hidden=false;
+  $('doneTitle').textContent=lead.name?`${lead.name}, вы записаны!`:'Вы записаны!';
+  $('doneWhen').textContent=lead.slotText||'';
+  $('doneFmt').textContent='Онлайн, 60 минут';
+  $('demoNote').hidden=!demo;
+  if(lead.date){
+    const [y,m,d]=lead.date.split('-').map(Number),[h,mi]=lead.time.split(':').map(Number);
+    const st=new Date(Date.UTC(y,m-1,d,h-3,mi)),en=new Date(st.getTime()+CONFIG.durationMin*6e4);
+    const z=t=>t.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+    const title='Консультация Простор Недвижимость',det='Онлайн-консультация по недвижимости, 60 минут. Ссылку на встречу пришлём заранее.';
+    $('gcal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${z(st)}/${z(en)}&details=${encodeURIComponent(det)}`;
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Prostor//Consult//RU','BEGIN:VEVENT',`UID:${Date.now()}@prostor`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(st)}`,`DTEND:${z(en)}`,`SUMMARY:${title}`,`DESCRIPTION:${det}`,'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Консультация через 30 минут','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    $('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+  }
+  try{localStorage.removeItem(KEY)}catch(e){}
+  f.reset();
+  $('fab').classList.remove('on');
+  $('book').scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+/* ---------- кнопки «Записаться» и плавающая кнопка на телефоне ---------- */
+/* отзывы: сворачиваем длинные, кнопка «Читать полностью» */
+function clampRevs(){document.querySelectorAll('.revs blockquote').forEach(q=>{if(q.dataset.cl)return;const p=q.querySelector('p');if(!p||!p.offsetParent)return;q.dataset.cl=1;if(p.scrollHeight<=p.clientHeight+2)return;const b=document.createElement('button');b.type='button';b.className='rev-more';b.textContent='Читать полностью';b.onclick=()=>{const o=q.classList.toggle('open');b.textContent=o?'Свернуть':'Читать полностью'};p.after(b)})}
+clampRevs();addEventListener('resize',clampRevs);
+const tr=document.getElementById('teamRevs');if(tr)tr.addEventListener('toggle',()=>{tr.querySelector('summary .pill').firstChild.textContent=tr.open?'Скрыть отзывы о команде':'Показать отзывы о команде';clampRevs()});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('book').scrollIntoView({block:'start',behavior:'smooth'});goal('cta_click')}));
+const io=new IntersectionObserver(es=>es.forEach(x=>$('fab').classList.toggle('on',!x.isIntersecting&&$('done').hidden&&x.boundingClientRect.top<0)),{threshold:0});
+io.observe($('book'));
+}
+</script>
+</body>
+</html>
